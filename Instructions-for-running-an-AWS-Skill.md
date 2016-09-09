@@ -71,13 +71,13 @@ When the command completes, the JAR will be located at `./target/Template_Skill-
 
 2. Open Eclipse and click File > Import
 
-3. In the window that appears, choose Maven and then Existing Maven Projects. In the next window, set the directory to the "Template Skill" folder, or whichever folder has the pom.xml file. Then click finish.
+3. In the window that appears, choose Maven and then Existing Maven Projects. In the next window, set the directory to the "Template Skill" folder that was downloaded from Github, or whichever folder has the pom.xml file. Then click finish.
 
 4. In the Navigator window on the left side of eclipse, right click the Template_skill folder. Go to "Run As" then "4 Maven Build..."
 
 5. In the Goals text box, type in "package shade:shade" without the quotes. Then press Run.
 
-6. The .jar file will be in Template_skill/target/ folder. This is what you upload to AWS.
+6. The .jar file will be in Template_skill/target/ folder. This is what you upload to AWS. If there are two versions of the .jar file and one says "original" in the name, use the other one. The "original" file will also be much smaller in file size.
 
 ## Creating a Lambda Function
 

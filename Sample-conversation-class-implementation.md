@@ -30,7 +30,7 @@ public class CalendarConversation extends Conversation {
 	// Constructor for the CalendarConversation class.
 	// The constructor adds all of the intents to the supportedIntentNames arraylist.
 	public CalendarConversation() {
-                // Call the constructor of the parent class to initialize state we rely on.
+		// Call the constructor of the parent class to initialize state we rely on.
 		super();
 		
 		// SupportedIntentNames is an arraylist in the Conversation class. 

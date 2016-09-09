@@ -2,6 +2,8 @@
 
 This is a very simple implementation for a conversation class to handle a single intent. It also demonstrates how to access a slot in the handleIsThereBlankTodayIntent() method. The purpose of this class was to simply be able to ask Alexa if a certain type of event is happening today. Right now, she is hard coded to always say that there is one.
 
+A new conversation class should be added to the example folder, similar to Jeff's KnockKnockConversation.java file. 
+
 If you are unable to run a new conversation class, make sure that in onSessionStarted() method in the TemplateBaseSkillSpeechlet.java file, you have added a new instance of your class to the supportedConversations array. There should already be at least one line in that method that shows how to do it.
 
 ## Code

@@ -1,4 +1,4 @@
-# What fields are present in the calendars?
+## What fields are present in the calendars?
 
 We can quickly figure out which fields are present in the calendar using Python. We parse each calendar and collect the set of unique fields, then print the union of those sets.
 
@@ -14,6 +14,96 @@ The `categories` field maps directly to the category of the calendar.
 
 The `x-trumba-link` field is useless.
 
+## Result
+
+### Basic Fields
+* dtstamp
+* x-microsoft-cdo-alldayevent
+* description
+* dtend
+* dtstart
+* categories
+* uid
+* x-trumba-customfield
+* summary
+* x-trumba-link
+* location
+
+### Categories
+* Club and Student Organizations
+* Community and Alumni
+* Student Calendar
+* Highlighted Event
+* Classes and Workshops
+* Lectures and Films
+* Diversity Related
+* Athletics
+* Arts and Entertainment
+
+*each event has only one category*
+
+### Locations (count)
+68
+
+### Custom Fields (id, name, type)
+* (13404, Event Contact Name, SingleLine)
+* (12515, Open to the Public, Boolean)
+* (3138, Categories, SingleLine)
+* (13403, Ticket Sales Website, Url)
+* (12516, Event Sponsor, SingleLine)
+* (3124, General Admission Fee, SingleLine)
+* (13406, Event Contact Email, SingleLine)
+* (13405, Event Contact Phone, SingleLine)
+* (3111, S.S.U. Student Admission Fee, SingleLine)
+* (12, Event Type, number)
+* (3109, Web Site, SingleLine)
+
+### Custom Event Types
+* Intramurals
+* Tournament
+* Health And Wellness
+* Lecture/Reading
+* Meeting
+* Practice
+* Workshop/Seminar/Training
+* Fair/Festival
+* Game
+* Rehearsal/Audition
+* Performance
+* Film, Video, Movie
+* Presentation
+* Class
+* Reception/Social
+
+### Custom Categories
+* Club and Student Organizations
+* Performing Arts
+* Search - Extended Ed
+* Open To General Public
+* Community and Alumni
+* Search - External
+* Student Event
+* Reoccurring Event
+* Search - Club Event
+* Student Calendar
+* Weekly Greek Meeting
+* Diversity Related
+* Athletics
+* Social/Celebration
+* Tickets will be required for admittance
+* Calendar - Meeting
+* Search - Departmental Event
+* Highlighted Event
+* Tech Services Support will be needed
+* Arts and Entertainment
+* Lectures and Films
+* Classes and Workshops
+* Sporting Event
+* Calendar - Please consider my event for the main community page
+
+*some events are tagged with multiple custom categories*
+
+## Python
 ```python
 #!/usr/bin/env python2.7
 
@@ -79,7 +169,7 @@ def make_custom_field_getter(match_fid):
     def get_custom_field(event):
         for field in event.x_trumba_customfield_list:
             fid = int(field.params['ID'][0])
-            if fid == int(match_fid):
+            if fid == match_fid:
                 yield field.value
     return get_custom_field
 
@@ -93,8 +183,7 @@ def get_custom_categories(event):
 
 
 def reduce_events(events, filt):
-    # Returns the union of the sets of all the values obtained from filt
-    # for each event in events.
+    # Returns the union of the sets of items filtered from events by filt.
     return reduce(set.union, [set(filt(event)) for event in events])
 
 
@@ -108,142 +197,63 @@ def events_have_multiple_values(events, filt):
     return any(count_iter(filt(event)) > 1 for event in events)
 
 
+def heading(text):
+    print
+    print "### {}".format(text)
+
+def bullet(text):
+    print "* {}".format(text)
+
+def bullet_list(it):
+    map(bullet, it)
+
+def italic(text):
+    print "*{}*".format(text)
+
+
 if __name__ == "__main__":
     events = reduce(add, [get_events(fetch(c)) for c in CALENDARS])
 
     reducer = partial(reduce_events, events)
     has_multiple_values = partial(events_have_multiple_values, events)
 
-    print
-    print "Basic Fields:"
-    for field in reducer(get_basic_fields):
-        print field
+    def bullets(filt):
+        bullet_list(reducer(filt))
 
-    print
-    print "Categories:"
-    for category in reducer(get_categories):
-        print category
+    heading("Basic Fields")
+    bullets(get_basic_fields)
+
+    heading("Categories")
+    bullets(get_categories)
 
     print
     if has_multiple_values(get_categories):
-        print "some events are tagged with multiple categories"
+        italic("some events are tagged with multiple categories")
     else:
-        print "each event has only one category"
+        italic("each event has only one category")
 
-    print
-    print "Locations (count): {}".format(count_iter(reducer(get_location)))
+    heading("Locations (count)")
+    print count_iter(reducer(get_location))
 
-    print
-    print "Custom Fields (id, name, type):"
-    for fid, name, kind in reducer(get_custom_fields):
-        print "({}, {}, {})".format(fid, name, kind)
+    heading("Custom Fields (id, name, type)")
+    bullet_list(
+        "({}, {}, {})".format(fid, name, kind)
+        for fid, name, kind in reducer(get_custom_fields)
+    )
 
-    print
-    print "Custom Event Types:"
-    for etype in reducer(get_custom_event_types):
-        print etype
+    heading("Custom Event Types")
+    bullets(get_custom_event_types)
 
-    print
-    print "Custom Categories:"
-    for category in reducer(get_custom_categories):
-        print category
+    heading("Custom Categories")
+    bullets(get_custom_categories)
 
     print
     if has_multiple_values(get_custom_categories):
-        print "some events are tagged with multiple custom categories"
+        italic("some events are tagged with multiple custom categories")
     else:
-        print "each event has only one custom category"
+        italic("each event has only one custom category")
 ```
 
-Result:
-```
-Basic Fields:
-dtstamp
-x-microsoft-cdo-alldayevent
-description
-dtend
-dtstart
-categories
-uid
-x-trumba-customfield
-summary
-x-trumba-link
-location
-
-Categories:
-Club and Student Organizations
-Community and Alumni
-Student Calendar
-Highlighted Event
-Classes and Workshops
-Lectures and Films
-Diversity Related
-Athletics
-Arts and Entertainment
-
-each event has only one category
-
-Locations (count): 68
-
-Custom Fields (id, name, type):
-(13404, Event Contact Name, SingleLine)
-(12515, Open to the Public, Boolean)
-(3138, Categories, SingleLine)
-(13403, Ticket Sales Website, Url)
-(12516, Event Sponsor, SingleLine)
-(3124, General Admission Fee, SingleLine)
-(13406, Event Contact Email, SingleLine)
-(13405, Event Contact Phone, SingleLine)
-(3111, S.S.U. Student Admission Fee, SingleLine)
-(12, Event Type, number)
-(3109, Web Site, SingleLine)
-
-Custom Event Types:
-Intramurals
-Tournament
-Health And Wellness
-Lecture/Reading
-Presentation
-Practice
-Workshop/Seminar/Training
-Fair/Festival
-Game
-Rehearsal/Audition
-Performance
-Film, Video, Movie
-Meeting
-Class
-Reception/Social
-
-Custom Categories:
-Club and Student Organizations
-Performing Arts
-Search - Extended Ed
-Open To General Public
-Community and Alumni
-Search - External
-Student Event
-Calendar - Meeting
-Reoccurring Event
-Search - Club Event
-Student Calendar
-Diversity Related
-Athletics
-Social/Celebration
-Tickets will be required for admittance
-Weekly Greek Meeting
-Search - Departmental Event
-Highlighted Event
-Tech Services Support will be needed
-Arts and Entertainment
-Lectures and Films
-Classes and Workshops
-Sporting Event
-Calendar - Please consider my event for the main community page
-
-some events are tagged with multiple custom categories
-```
-
-# Additional Resources
+## Additional Resources
 * http://www.trumba.com/help/filter/fieldtypes.aspx
 * http://eventable.github.io/vobject/

@@ -10,6 +10,8 @@ It turns out that there is a custom field for `Categories` in addition to the ba
 
 The `dtstamp` field is not very interesting, it appears to be just the time stamp of when the event was posted. It might be useful for asking something like "is there anything new on the calendar today?" but that's a weird question, probably not worth consideration.
 
+iCalendar supports recurring events through the use of special rulesets. These sorts of events would require special handling, so we will want to check if they are used in the school calendars.
+
 The `categories` field maps directly to the category of the calendar.
 
 The `x-trumba-link` field is useless.
@@ -41,6 +43,9 @@ The `x-trumba-link` field is useless.
 * Student Calendar
 
 *each event has only one category*
+
+### Recurrence
+*there are no events with recurrence rules*
 
 ### Locations (count)
 68
@@ -227,6 +232,12 @@ if __name__ == "__main__":
         "some events are tagged with multiple categories",
         "each event has only one category"
     )
+
+    heading("Recurrence")
+    if all(e.rruleset == None for e in events):
+        italic("there are no events with recurrence rules")
+    else:
+        italic("there are some events with recurrence rules")
 
     heading("Locations (count)")
     print count_iter(reducer(get_location))

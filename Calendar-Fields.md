@@ -159,3 +159,7 @@ Reception/Social
 The `dtstamp` field is not very interesting, it appears to be just the time stamp of when the event was posted. It might be useful for asking something like "is there anything new on the calendar today?" but that's a weird question, probably not worth consideration.
 
 The `categories` field maps directly to the category of the calendar.
+
+# Additional Resources
+* http://www.trumba.com/help/filter/fieldtypes.aspx
+* http://eventable.github.io/vobject/

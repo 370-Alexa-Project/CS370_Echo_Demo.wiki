@@ -125,7 +125,7 @@ if __name__ == "__main__":
     print "Locations (count): {}".format(count_iter(reducer(get_location)))
 
     print
-    print "Custom Fields:"
+    print "Custom Fields (id, name, type):"
     for fid, name, kind in reducer(get_custom_fields):
         print "({}, {}, {})".format(fid, name, kind)
 
@@ -176,7 +176,7 @@ each event has only one category
 
 Locations (count): 68
 
-Custom Fields:
+Custom Fields (id, name, type):
 (13404, Event Contact Name, SingleLine)
 (12515, Open to the Public, Boolean)
 (3138, Categories, SingleLine)

@@ -81,7 +81,7 @@ if __name__ == "__main__":
         print category
 
     print
-    if any(len(event.categories.value) > 0 for event in events):
+    if any(len(event.categories.value) > 1 for event in events):
         print "some events are tagged with multiple categories"
     else:
         print "each event has only one category"

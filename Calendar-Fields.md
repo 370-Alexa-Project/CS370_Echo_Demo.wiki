@@ -59,7 +59,7 @@ def get_custom_fields(event):
 
 def get_event_types(event):
     for field in event.x_trumba_customfield_list:
-        if field.params['ID'][0] == '12':
+        if int(field.params['ID'][0]) == 12:
             yield field.value
 
 

@@ -1,6 +1,6 @@
 ** What fields are interesting? (unnormalized table)
 
-Given the information gathered about the available [[https://github.com/370-Alexa-Project/CS370_Echo_Demo/wiki/Calendar-Fields][calendar fields]], we can reduce the set of interesting fields to the following:
+Given the information gathered about the available [[https://github.com/370-Alexa-Project/CS370_Echo_Demo/wiki/Calendar-Fields][calendar fields]], we can reduce the set of interesting fields to the following (with sample values):
 
 | UID* | SUMMARY | DESCRIPTION | LOCATION | ALL DAY EVENT | START | END | CATEGORIES[] | EVENT TYPE | GENERAL ADMISSION FEE | STUDENT ADMISSION FEE | OPEN TO PUBLIC | WEBSITE | TICKET SALES | EVENT CONTACT NAME | EVENT CONTACT PHONE | EVENT CONTACT EMAIL |
 |-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-|

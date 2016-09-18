@@ -160,6 +160,8 @@ The `dtstamp` field is not very interesting, it appears to be just the time stam
 
 The `categories` field maps directly to the category of the calendar.
 
+The `x-trumba-link` field is useless.
+
 # Additional Resources
 * http://www.trumba.com/help/filter/fieldtypes.aspx
 * http://eventable.github.io/vobject/

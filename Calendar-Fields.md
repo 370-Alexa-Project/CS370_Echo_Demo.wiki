@@ -2,7 +2,7 @@
 
 We can quickly figure out which fields are present in the calendar using Python. We parse each calendar and collect the set of unique fields, then print the union of those sets.
 
-Note that the `x-trumba-customevent` field is actually a group of user-defined fields. We can also figure out what custom fields have been defined by users in a similar manner.
+Note that the `x-trumba-customfield` field is actually a group of user-defined fields. We can also figure out what custom fields have been defined by users in a similar manner.
 
 The `number` type for `Event Type` is misleading, as the values are given as strings. These are likely represented as an enumeration in the calendar backend. We can print out all the values encountered for this field as well.
 

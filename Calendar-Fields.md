@@ -5,6 +5,15 @@ We can quickly figure out which fields are present in the calendar using Python.
 Note that the `x-trumba-customevent` field is actually a group of user-defined fields. We can also figure out what custom fields have been defined by users in a similar manner.
 
 The `number` type for `Event Type` is misleading, as the values are given as strings. These are likely represented as an enumeration in the calendar backend. We can print out all the values encountered for this field as well.
+
+It turns out that there is a custom field for `Categories` in addition to the basic `categories` field, and this custom field sometimes contains multiple categories.
+
+The `dtstamp` field is not very interesting, it appears to be just the time stamp of when the event was posted. It might be useful for asking something like "is there anything new on the calendar today?" but that's a weird question, probably not worth consideration.
+
+The `categories` field maps directly to the category of the calendar.
+
+The `x-trumba-link` field is useless.
+
 ```python
 #!/usr/bin/env python2.7
 
@@ -234,12 +243,6 @@ Calendar - Please consider my event for the main community page
 
 some events are tagged with multiple custom categories
 ```
-
-The `dtstamp` field is not very interesting, it appears to be just the time stamp of when the event was posted. It might be useful for asking something like "is there anything new on the calendar today?" but that's a weird question, probably not worth consideration.
-
-The `categories` field maps directly to the category of the calendar.
-
-The `x-trumba-link` field is useless.
 
 # Additional Resources
 * http://www.trumba.com/help/filter/fieldtypes.aspx

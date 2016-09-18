@@ -1,15 +1,15 @@
 Here is a list of the iCalendar feeds for the school events calendars:
 
-|        Category        |                                       URL                                        |
-|------------------------+----------------------------------------------------------------------------------+
-| Highlighted Events     | [[http://25livepub.collegenet.com/calendars/Highlighted_Event.ics]]              |
-| Arts and Entertainment | [[http://25livepub.collegenet.com/calendars/Arts_and_Entertainment.ics]]         |
-| Athletics              | [[http://25livepub.collegenet.com/calendars/Athletics_New.ics]]                  |
-| Club and Organization  | [[http://25livepub.collegenet.com/calendars/Club_and_Student_Organizations.ics]] |
-| Community and Alumni   | [[http://25livepub.collegenet.com/calendars/Community_and_Alumni.ics]]           |
-| Diversity Related      | [[http://25livepub.collegenet.com/calendars/Diversity_Related.ics]]              |
-| Lectures and Film      | [[http://25livepub.collegenet.com/calendars/Lectures_and_Films.ics]]             |
-| Student Calendar       | [[http://25livepub.collegenet.com/calendars/Student_Calendar.ics]]               |
-| Workshops and Classes  | [[http://25livepub.collegenet.com/calendars/Classes_and_Workshops.ics]]          |
+|        Category        |                                       URL                                         |
+|------------------------+-----------------------------------------------------------------------------------+
+| Highlighted Events     | [[https://25livepub.collegenet.com/calendars/Highlighted_Event.ics]]              |
+| Arts and Entertainment | [[https://25livepub.collegenet.com/calendars/Arts_and_Entertainment.ics]]         |
+| Athletics              | [[https://25livepub.collegenet.com/calendars/Athletics_New.ics]]                  |
+| Club and Organization  | [[https://25livepub.collegenet.com/calendars/Club_and_Student_Organizations.ics]] |
+| Community and Alumni   | [[https://25livepub.collegenet.com/calendars/Community_and_Alumni.ics]]           |
+| Diversity Related      | [[https://25livepub.collegenet.com/calendars/Diversity_Related.ics]]              |
+| Lectures and Film      | [[https://25livepub.collegenet.com/calendars/Lectures_and_Films.ics]]             |
+| Student Calendar       | [[https://25livepub.collegenet.com/calendars/Student_Calendar.ics]]               |
+| Workshops and Classes  | [[https://25livepub.collegenet.com/calendars/Classes_and_Workshops.ics]]          |
 
 These are the sources that should be polled periodically to keep the database updated.

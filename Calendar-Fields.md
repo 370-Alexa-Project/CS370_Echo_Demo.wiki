@@ -70,7 +70,7 @@ def make_custom_field_getter(match_fid):
     def get_custom_field(event):
         for field in event.x_trumba_customfield_list:
             fid = int(field.params['ID'][0])
-            if fid == match_fid:
+            if fid == int(match_fid):
                 yield field.value
     return get_custom_field
 

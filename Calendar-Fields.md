@@ -157,7 +157,7 @@ if __name__ == "__main__":
 
 Result:
 ```
-Basic Fields:per) [ryan@850e-freebsd ~/Source/CalendarScraper]$ emacs get_fields.
+Basic Fields:
 dtstamp
 x-microsoft-cdo-alldayevent
 description

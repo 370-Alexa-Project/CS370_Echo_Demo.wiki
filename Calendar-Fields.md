@@ -8,6 +8,7 @@ The `number` type for `Event Type` is misleading, as the values are given as str
 ```python
 #!/usr/bin/env python2.7
 
+from functools import partial
 from operator import add
 
 """
@@ -40,15 +41,23 @@ def fetch(name):
     else:
         return None
 
+
 def get_events(cal):
     return cal.vevent_list
-
 
 def get_basic_fields(event):
     return event.contents.keys()
 
-def get_categories(event):
-    return event.categories.value
+
+def make_value_getter(key):
+    def get_values(event):
+        for content in event.contents.get(key, ()):
+            for item in content.value:
+                yield item
+    return get_values
+
+get_categories = make_value_getter('categories')
+get_location = make_value_getter('location')
 
 def get_custom_fields(event):
     for field in event.x_trumba_customfield_list:
@@ -57,49 +66,87 @@ def get_custom_fields(event):
         kind = field.params['TYPE'][0]
         yield (fid, name, kind)
 
-def get_event_types(event):
-    for field in event.x_trumba_customfield_list:
-        if int(field.params['ID'][0]) == 12:
-            yield field.value
+def make_custom_field_getter(match_fid):
+    def get_custom_field(event):
+        for field in event.x_trumba_customfield_list:
+            fid = int(field.params['ID'][0])
+            if fid == match_fid:
+                yield field.value
+    return get_custom_field
+
+get_custom_event_types = make_custom_field_getter(12)
+
+def get_custom_categories(event):
+    getter = make_custom_field_getter(3138)
+    for value in getter(event):
+        for category in value.split(', '):
+            yield category
 
 
-def reduce_events(filt, events):
+def reduce_events(events, filt):
     return reduce(set.union, [set(filt(event)) for event in events])
+
+
+def count_iter(it):
+    # Returns the number of iterations before the iterator stopped.
+    # Don't pass an infinite iterator ;)
+    return sum(1 for _ in it)
+
+
+def events_have_multiple_values(events, filt):
+    return any(count_iter(filt(event)) > 1 for event in events)
 
 
 if __name__ == "__main__":
     events = reduce(add, [get_events(fetch(c)) for c in CALENDARS])
 
+    reducer = partial(reduce_events, events)
+    has_multiple_values = partial(events_have_multiple_values, events)
+
     print
     print "Basic Fields:"
-    for field in reduce_events(get_basic_fields, events):
+    for field in reducer(get_basic_fields):
         print field
 
     print
     print "Categories:"
-    for category in reduce_events(get_categories, events):
+    for category in reducer(get_categories):
         print category
 
     print
-    if any(len(event.categories.value) > 1 for event in events):
+    if has_multiple_values(get_categories):
         print "some events are tagged with multiple categories"
     else:
         print "each event has only one category"
 
     print
+    print "Locations (count): {}".format(count_iter(reducer(get_location)))
+
+    print
     print "Custom Fields:"
-    for fid, name, kind in reduce_events(get_custom_fields, events):
+    for fid, name, kind in reducer(get_custom_fields):
         print "({}, {}, {})".format(fid, name, kind)
 
     print
-    print "Event Types:"
-    for etype in reduce_events(get_event_types, events):
+    print "Custom Event Types:"
+    for etype in reducer(get_custom_event_types):
         print etype
+
+    print
+    print "Custom Categories:"
+    for category in reducer(get_custom_categories):
+        print category
+
+    print
+    if has_multiple_values(get_custom_categories):
+        print "some events are tagged with multiple custom categories"
+    else:
+        print "each event has only one custom category"
 ```
 
 Result:
 ```
-Basic Fields:
+Basic Fields:per) [ryan@850e-freebsd ~/Source/CalendarScraper]$ emacs get_fields.
 dtstamp
 x-microsoft-cdo-alldayevent
 description
@@ -125,6 +172,8 @@ Arts and Entertainment
 
 each event has only one category
 
+Locations (count): 68
+
 Custom Fields:
 (13404, Event Contact Name, SingleLine)
 (12515, Open to the Public, Boolean)
@@ -138,7 +187,7 @@ Custom Fields:
 (12, Event Type, number)
 (3109, Web Site, SingleLine)
 
-Event Types:
+Custom Event Types:
 Intramurals
 Tournament
 Health And Wellness
@@ -154,6 +203,34 @@ Film, Video, Movie
 Meeting
 Class
 Reception/Social
+
+Custom Categories:
+Club and Student Organizations
+Performing Arts
+Search - Extended Ed
+Open To General Public
+Community and Alumni
+Search - External
+Student Event
+Calendar - Meeting
+Reoccurring Event
+Search - Club Event
+Student Calendar
+Diversity Related
+Athletics
+Social/Celebration
+Tickets will be required for admittance
+Weekly Greek Meeting
+Search - Departmental Event
+Highlighted Event
+Tech Services Support will be needed
+Arts and Entertainment
+Lectures and Films
+Classes and Workshops
+Sporting Event
+Calendar - Please consider my event for the main community page
+
+some events are tagged with multiple custom categories
 ```
 
 The `dtstamp` field is not very interesting, it appears to be just the time stamp of when the event was posted. It might be useful for asking something like "is there anything new on the calendar today?" but that's a weird question, probably not worth consideration.

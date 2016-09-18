@@ -17,28 +17,28 @@ The `x-trumba-link` field is useless.
 ## Result
 
 ### Basic Fields
-* dtstamp
-* x-microsoft-cdo-alldayevent
+* categories
 * description
 * dtend
+* dtstamp
 * dtstart
-* categories
-* uid
-* x-trumba-customfield
-* summary
-* x-trumba-link
 * location
+* summary
+* uid
+* x-microsoft-cdo-alldayevent
+* x-trumba-customfield
+* x-trumba-link
 
 ### Categories
+* Arts and Entertainment
+* Athletics
+* Classes and Workshops
 * Club and Student Organizations
 * Community and Alumni
-* Student Calendar
-* Highlighted Event
-* Classes and Workshops
-* Lectures and Films
 * Diversity Related
-* Athletics
-* Arts and Entertainment
+* Highlighted Event
+* Lectures and Films
+* Student Calendar
 
 *each event has only one category*
 
@@ -46,60 +46,60 @@ The `x-trumba-link` field is useless.
 68
 
 ### Custom Fields (id, name, type)
-* (13404, Event Contact Name, SingleLine)
-* (12515, Open to the Public, Boolean)
-* (3138, Categories, SingleLine)
-* (13403, Ticket Sales Website, Url)
-* (12516, Event Sponsor, SingleLine)
-* (3124, General Admission Fee, SingleLine)
-* (13406, Event Contact Email, SingleLine)
-* (13405, Event Contact Phone, SingleLine)
-* (3111, S.S.U. Student Admission Fee, SingleLine)
 * (12, Event Type, number)
 * (3109, Web Site, SingleLine)
+* (3111, S.S.U. Student Admission Fee, SingleLine)
+* (3124, General Admission Fee, SingleLine)
+* (3138, Categories, SingleLine)
+* (12515, Open to the Public, Boolean)
+* (12516, Event Sponsor, SingleLine)
+* (13403, Ticket Sales Website, Url)
+* (13404, Event Contact Name, SingleLine)
+* (13405, Event Contact Phone, SingleLine)
+* (13406, Event Contact Email, SingleLine)
 
 ### Custom Event Types
-* Intramurals
-* Tournament
+* Class
+* Fair/Festival
+* Film, Video, Movie
+* Game
 * Health And Wellness
+* Intramurals
 * Lecture/Reading
 * Meeting
-* Practice
-* Workshop/Seminar/Training
-* Fair/Festival
-* Game
-* Rehearsal/Audition
 * Performance
-* Film, Video, Movie
+* Practice
 * Presentation
-* Class
 * Reception/Social
+* Rehearsal/Audition
+* Tournament
+* Workshop/Seminar/Training
 
 ### Custom Categories
+* Arts and Entertainment
+* Athletics
+* Calendar - Meeting
+* Calendar - Please consider my event for the main community page
+* Classes and Workshops
 * Club and Student Organizations
-* Performing Arts
-* Search - Extended Ed
-* Open To General Public
 * Community and Alumni
-* Search - External
-* Student Event
+* Diversity Related
+* Highlighted Event
+* Lectures and Films
+* Open To General Public
+* Performing Arts
 * Reoccurring Event
 * Search - Club Event
-* Student Calendar
-* Weekly Greek Meeting
-* Diversity Related
-* Athletics
-* Social/Celebration
-* Tickets will be required for admittance
-* Calendar - Meeting
 * Search - Departmental Event
-* Highlighted Event
-* Tech Services Support will be needed
-* Arts and Entertainment
-* Lectures and Films
-* Classes and Workshops
+* Search - Extended Ed
+* Search - External
+* Social/Celebration
 * Sporting Event
-* Calendar - Please consider my event for the main community page
+* Student Calendar
+* Student Event
+* Tech Services Support will be needed
+* Tickets will be required for admittance
+* Weekly Greek Meeting
 
 *some events are tagged with multiple custom categories*
 
@@ -195,11 +195,11 @@ def events_have_multiple_values(events, filt):
 
 
 if __name__ == "__main__":
-    from functools import partial
     from operator import add
 
     events = reduce(add, [get_events(fetch(c)) for c in CALENDARS])
-    reducer = partial(reduce_events, events)
+
+    def reducer(filt): return sorted(reduce_events(events, filt))
 
     # Some helpers to emit Markdown
     def heading(text):

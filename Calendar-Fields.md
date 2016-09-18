@@ -84,6 +84,8 @@ def get_custom_categories(event):
 
 
 def reduce_events(events, filt):
+    # Returns the union of the sets of all the values obtained from filt
+    # for each event in events.
     return reduce(set.union, [set(filt(event)) for event in events])
 
 

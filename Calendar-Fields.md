@@ -107,9 +107,6 @@ The `x-trumba-link` field is useless.
 ```python
 #!/usr/bin/env python2.7
 
-from functools import partial
-from operator import add
-
 """
 The following third-party libraries are required to run this script.
 They can be installed with pip:
@@ -197,40 +194,39 @@ def events_have_multiple_values(events, filt):
     return any(count_iter(filt(event)) > 1 for event in events)
 
 
-def heading(text):
-    print
-    print "### {}".format(text)
-
-def bullet(text):
-    print "* {}".format(text)
-
-def bullet_list(it):
-    map(bullet, it)
-
-def italic(text):
-    print "*{}*".format(text)
-
-
 if __name__ == "__main__":
+    from functools import partial
+    from operator import add
+
     events = reduce(add, [get_events(fetch(c)) for c in CALENDARS])
-
     reducer = partial(reduce_events, events)
-    has_multiple_values = partial(events_have_multiple_values, events)
 
-    def bullets(filt):
-        bullet_list(reducer(filt))
+    # Some helpers to emit Markdown
+    def heading(text):
+        print
+        print "### {}".format(text)
+    def bullet(text): print "* {}".format(text)
+    def italic(text): print "*{}*".format(text)
 
-    heading("Basic Fields")
-    bullets(get_basic_fields)
+    def bullet_list(it): map(bullet, it)
+    def bullets(filt): bullet_list(reducer(filt))
 
-    heading("Categories")
-    bullets(get_categories)
+    def section(text, filt):
+        heading(text)
+        bullets(filt)
 
-    print
-    if has_multiple_values(get_categories):
-        italic("some events are tagged with multiple categories")
-    else:
-        italic("each event has only one category")
+    def note_multiple_values(filt, yes, no):
+        print
+        italic(yes if events_have_multiple_values(events, filt) else no)
+
+    section("Basic Fields", get_basic_fields)
+
+    section("Categories", get_categories)
+    note_multiple_values(
+        get_categories,
+        "some events are tagged with multiple categories",
+        "each event has only one category"
+    )
 
     heading("Locations (count)")
     print count_iter(reducer(get_location))
@@ -241,17 +237,14 @@ if __name__ == "__main__":
         for fid, name, kind in reducer(get_custom_fields)
     )
 
-    heading("Custom Event Types")
-    bullets(get_custom_event_types)
+    section("Custom Event Types", get_custom_event_types)
 
-    heading("Custom Categories")
-    bullets(get_custom_categories)
-
-    print
-    if has_multiple_values(get_custom_categories):
-        italic("some events are tagged with multiple custom categories")
-    else:
-        italic("each event has only one custom category")
+    section("Custom Categories", get_custom_categories)
+    note_multiple_values(
+        get_custom_categories,
+        "some events are tagged with multiple custom categories",
+        "each event has only one custom category"
+    )
 ```
 
 ## Additional Resources

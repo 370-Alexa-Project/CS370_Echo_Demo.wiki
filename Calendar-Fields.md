@@ -21,7 +21,7 @@ The `x-trumba-link` field is useless.
 #!/usr/bin/env python2.7
 
 """
-This module contains functions for fetching SSE event calendars and
+This module contains functions for fetching SSU event calendars and
 extracting information from the data structures.
 
 The file is structured such that the functions that deal with handling

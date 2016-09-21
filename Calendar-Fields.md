@@ -46,6 +46,11 @@ Using a virtualenv for this project is recommended.  If you aren't familiar
 with virtualenv, it is well worth a few moments to become acquainted with.
 Users of PyCharm will be glad to know that virtualenv is integrated into the
 IDE.
+
+The descriptions of Python in the comments of this file are supposed to only
+reflect the behavior of Python 2.7. as that is what Amazon make available on
+Lambda.  Python 3.x is generally similar but better in just about every way.
+Prefer Python 3.x where possible.  Curses, Amazon.
 """
 
 """
@@ -314,23 +319,28 @@ def get_custom_categories(event):
 # I'll introduce both concepts here for completeness, though only reduce is
 # used at this point.
 #
-# map(func, iterator) => applies func() to each element in the iterator and
-#   yields the results (so the result itself is an iterator).
+# map(func, sequence, ...) => applies func() to each element in the sequence,
+#   and returns a list of the results.  See the help text for more details.
 # Basically equivalent to:
-# [func(elem) for elem in iterator]
+#   def map(func, sequence):
+#       return (func(elem) for elem in sequence)
 #
-# reduce(func, iterator, [start]) => applies func() to each element in the
-#   iterator and the result of the previous iteration (or the first two at
-#   the start (or an optional start value and the first element) and returns
-#   the final result as a single value.
+# reduce(func, sequence) => applies func() to each element in the sequence and
+#   the result of the previous iteration.  For the first cycle, the first two
+#   elements from the sequence are used.  There is an optional initializer that
+#   can be provided.  See the help text for more details.
+#   Returns the final result as a single value.
 # Basically equivalent to:
-# result = next(iterator) # or start if specified
-# for elem in iterator:
-#     result = func(result, elem)
+#   def reduce(func, sequence):
+#       it = iter(sequence)
+#       result = next(it)
+#       for elem in it:
+#           result = func(result, elem)
+#       return result
 #
-# In other words, map() transforms one list-like object into another list-like
-# object, using the unary operator func(), while reduce() collapses a list-like
-# object into a single object using the binary operator func().
+# In other words, map() transforms one sequence into another sequence using a
+# unary operator func(), while reduce() collapses a sequence into a single value
+# using a binary operator func(). (unary:= one operand, binary:= two operands)
 
 # Here we are creating a custom reducer function.
 #

@@ -299,7 +299,7 @@ def make_custom_field_getter(match_fid):
 get_custom_event_types = make_custom_field_getter(12)
 
 # Here we actually want to do some additional processing on the results from
-# the getter, so we do wrap the getter in a conventional method declaration.
+# the getter, so we do wrap the getter in a conventional method definition.
 def get_custom_categories(event):
     # But the same meta-function is still useful:
     getter = make_custom_field_getter(3138)

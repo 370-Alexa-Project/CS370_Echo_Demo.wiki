@@ -468,7 +468,7 @@ if __name__ == "__main__":
     )
 
     heading("Recurrence")
-    # The vobject library parses recurrence rules into the rruleset property of an event.
+    # The vobject library parses recurrence rules into the rruleset property.
     if all(e.rruleset == None for e in events):
         italic("there are no events with recurrence rules")
     else:

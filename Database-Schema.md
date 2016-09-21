@@ -8,7 +8,7 @@ A spreadsheet with some dummy data was used to help with this process, [and can 
 
 Performance optimizations are kept in mind to an extent, by not normalizing certain fields (thus reducing the number of joins) where it does not pose a significant space problem. This is really just an excuse to be lazy, at this point. Further performance optimizations will come with performance testing, at a later time. Don't worry too much about performance until you know it is a problem. Then you will be able to identify the bottlenecks and focus effort where it matters.
 
-Security is fairly straightforward: consider that the users of our skill will never need to modify the calendar. Therefore, our schema should include a role with read-only access, to be used by the skill application. The scraper will never need to create a table or alter roles, but it will need to modify rows of tables. So we will create a role for the scraper with only those permissions it requires.
+Security is fairly straightforward in this application. Consider that the users of our skill will never need to modify the calendar. Therefore, our schema should include a role with read-only access, to be used by the skill application. The scraper will never need to create a table or alter roles, but it will need to modify rows of tables. So we will create a role for the scraper with only those permissions it requires.
 
 ## Diagram
 

@@ -26,6 +26,8 @@ There is still work to be done (in random order):
 * Creating views
 * Testing roles/privileges (are we missing a REVOKE?)
 * Thinking about the CASCADEs (I punted for now)
+* Normalizing user input
+* "Speechifying" output (replacing problem words with SSML markup, removing HTML tags, etc.)
 * ... 
 
 ```sql

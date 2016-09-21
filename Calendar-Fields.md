@@ -175,9 +175,9 @@ def make_value_getter(key):
         # so .get() is used to look up the value.  If the key does not exist,
         # the second parameter is returned instead (`()`, an empty tuple,
         # in this case).
-        # The of event.contents[key] is actually a list of all the values for
-        # that field, since there can be multiple instances of the same field
-        # in an event.
+        # The value of event.contents[key] is actually a list of all the values
+        # for that field, since there can be multiple instances of the same
+        # field in an event.
         # We iterate over the value found for the key, yielding each item from
         # the array of values.  In the case of an event where the key does not
         # exist, we end up iterating over an empty tuple, which yields nothing.
@@ -446,7 +446,7 @@ if __name__ == "__main__":
     def italic(text): print "*{}*".format(text)
 
     def bullet_list(it): map(bullet, it) # There's that map() built-in :)
-    def bullets(selector): bullet_list(reducer(selector)) # This is where the magic happens!
+    def bullets(selector): bullet_list(reducer(selector)) # The magic happens here!
 
     def section(text, selector):
         heading(text)
@@ -466,7 +466,7 @@ if __name__ == "__main__":
     )
 
     heading("Recurrence")
-    # The vobject library parses recurring rulesets into the rruleset property of an event.
+    # The vobject library parses recurrence rules into the rruleset property of an event.
     if all(e.rruleset == None for e in events):
         italic("there are no events with recurrence rules")
     else:

@@ -18,7 +18,15 @@ Security is fairly straightforward in this application. Consider that the users 
 
 The database was modeled in pgModeler, and the following SQL was exported.
 
-At this time, the model is untested (though it does pass validation). There is more work that can be done, for example deciding what indexes to create, deciding how to perform updates, creating views, testing roles/privileges (are we missing a REVOKE?), etc. This model should serve as a starting point for later refinement.
+At this time, the model is untested (though it does pass validation). This model should serve as a starting point for later refinement.
+
+There is still work to be done:
+[ ] Deciding what indexes to create
+[ ] Deciding how to perform updates
+[ ] Creating views
+[ ] Testing roles/privileges (are we missing a REVOKE?)
+[ ] Thinking about the CASCADEs (I punted for now)
+[ ] ... 
 
 ```sql
 -- Database generated with pgModeler (PostgreSQL Database Modeler).

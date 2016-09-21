@@ -236,7 +236,8 @@ get_location = make_value_getter('location')
 
 def get_custom_fields(event):
     """
-    Yield a tuple of (ID, NAME, TYPE) for all the custom fields in a given event.
+    Yield a tuple of (ID, NAME, TYPE) for all the custom fields
+    in a given event.
     """
 
     # Another use of the *_list property on a vobject.
@@ -414,7 +415,8 @@ def events_have_multiple_values(events, selector):
 
 # And that's it!  Those are all the functions that actually deal with the calendar.
 # The rest of this is the Python version of main(), for when this module is run as
-# a standalone script.  When this module is imported, the code below is not executed.
+# a standalone script.
+# When this module is imported, the code below is not executed.
 
 if __name__ == "__main__":
 

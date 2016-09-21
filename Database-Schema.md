@@ -20,13 +20,13 @@ The database was modeled in pgModeler, and the following SQL was exported.
 
 At this time, the model is untested (though it does pass validation). This model should serve as a starting point for later refinement.
 
-There is still work to be done:
-[ ] Deciding what indexes to create
-[ ] Deciding how to perform updates
-[ ] Creating views
-[ ] Testing roles/privileges (are we missing a REVOKE?)
-[ ] Thinking about the CASCADEs (I punted for now)
-[ ] ... 
+There is still work to be done (in random order):
+* Deciding what indexes to create
+* Deciding how to perform updates
+* Creating views
+* Testing roles/privileges (are we missing a REVOKE?)
+* Thinking about the CASCADEs (I punted for now)
+* ... 
 
 ```sql
 -- Database generated with pgModeler (PostgreSQL Database Modeler).

@@ -16,98 +16,6 @@ The `categories` field maps directly to the category of the calendar.
 
 The `x-trumba-link` field is useless.
 
-## Result
-
-### Basic Fields
-* categories
-* description
-* dtend
-* dtstamp
-* dtstart
-* location
-* summary
-* uid
-* x-microsoft-cdo-alldayevent
-* x-trumba-customfield
-* x-trumba-link
-
-### Categories
-* Arts and Entertainment
-* Athletics
-* Classes and Workshops
-* Club and Student Organizations
-* Community and Alumni
-* Diversity Related
-* Highlighted Event
-* Lectures and Films
-* Student Calendar
-
-*each event has only one category*
-
-### Recurrence
-*there are no events with recurrence rules*
-
-### Locations (count)
-68
-
-### Custom Fields (id, name, type)
-* (12, Event Type, number)
-* (3109, Web Site, SingleLine)
-* (3111, S.S.U. Student Admission Fee, SingleLine)
-* (3124, General Admission Fee, SingleLine)
-* (3138, Categories, SingleLine)
-* (12515, Open to the Public, Boolean)
-* (12516, Event Sponsor, SingleLine)
-* (13403, Ticket Sales Website, Url)
-* (13404, Event Contact Name, SingleLine)
-* (13405, Event Contact Phone, SingleLine)
-* (13406, Event Contact Email, SingleLine)
-
-### Custom Event Types
-* Class
-* Fair/Festival
-* Film, Video, Movie
-* Game
-* Health And Wellness
-* Intramurals
-* Lecture/Reading
-* Meeting
-* Performance
-* Practice
-* Presentation
-* Reception/Social
-* Rehearsal/Audition
-* Tournament
-* Workshop/Seminar/Training
-
-### Custom Categories
-* Arts and Entertainment
-* Athletics
-* Calendar - Meeting
-* Calendar - Please consider my event for the main community page
-* Classes and Workshops
-* Club and Student Organizations
-* Community and Alumni
-* Diversity Related
-* Highlighted Event
-* Lectures and Films
-* Open To General Public
-* Performing Arts
-* Reoccurring Event
-* Search - Club Event
-* Search - Departmental Event
-* Search - Extended Ed
-* Search - External
-* Social/Celebration
-* Sporting Event
-* Student Calendar
-* Student Event
-* Tech Services Support will be needed
-* Tickets will be required for admittance
-* Weekly Greek Meeting
-
-*some events are tagged with multiple custom categories*
-
 ## Python
 ```python
 #!/usr/bin/env python2.7
@@ -203,7 +111,7 @@ def get_events(cal):
     return a list of the events contained in the calendar.
     """
 
-    # The vobject calendar is fairly complex container.  There are many
+    # The vobject calendar is a fairly complex container.  There are many
     # different types of children it can contain, one of which is VEVENT
     # (an artifact of the iCalendar format).  We can get a list of all
     # VEVENT children by accessing the .vevent_list property.
@@ -574,6 +482,98 @@ if __name__ == "__main__":
         "each event has only one custom category"
     )
 ```
+
+## Result
+
+### Basic Fields
+* categories
+* description
+* dtend
+* dtstamp
+* dtstart
+* location
+* summary
+* uid
+* x-microsoft-cdo-alldayevent
+* x-trumba-customfield
+* x-trumba-link
+
+### Categories
+* Arts and Entertainment
+* Athletics
+* Classes and Workshops
+* Club and Student Organizations
+* Community and Alumni
+* Diversity Related
+* Highlighted Event
+* Lectures and Films
+* Student Calendar
+
+*each event has only one category*
+
+### Recurrence
+*there are no events with recurrence rules*
+
+### Locations (count)
+68
+
+### Custom Fields (id, name, type)
+* (12, Event Type, number)
+* (3109, Web Site, SingleLine)
+* (3111, S.S.U. Student Admission Fee, SingleLine)
+* (3124, General Admission Fee, SingleLine)
+* (3138, Categories, SingleLine)
+* (12515, Open to the Public, Boolean)
+* (12516, Event Sponsor, SingleLine)
+* (13403, Ticket Sales Website, Url)
+* (13404, Event Contact Name, SingleLine)
+* (13405, Event Contact Phone, SingleLine)
+* (13406, Event Contact Email, SingleLine)
+
+### Custom Event Types
+* Class
+* Fair/Festival
+* Film, Video, Movie
+* Game
+* Health And Wellness
+* Intramurals
+* Lecture/Reading
+* Meeting
+* Performance
+* Practice
+* Presentation
+* Reception/Social
+* Rehearsal/Audition
+* Tournament
+* Workshop/Seminar/Training
+
+### Custom Categories
+* Arts and Entertainment
+* Athletics
+* Calendar - Meeting
+* Calendar - Please consider my event for the main community page
+* Classes and Workshops
+* Club and Student Organizations
+* Community and Alumni
+* Diversity Related
+* Highlighted Event
+* Lectures and Films
+* Open To General Public
+* Performing Arts
+* Reoccurring Event
+* Search - Club Event
+* Search - Departmental Event
+* Search - Extended Ed
+* Search - External
+* Social/Celebration
+* Sporting Event
+* Student Calendar
+* Student Event
+* Tech Services Support will be needed
+* Tickets will be required for admittance
+* Weekly Greek Meeting
+
+*some events are tagged with multiple custom categories*
 
 ## Additional Resources
 * http://www.trumba.com/help/filter/fieldtypes.aspx

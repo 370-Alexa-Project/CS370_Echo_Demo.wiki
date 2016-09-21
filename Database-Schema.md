@@ -18,7 +18,7 @@ Security is fairly straightforward in this application. Consider that the users 
 
 The database was modeled in pgModeler, and the following SQL was exported.
 
-At this time, the model is untested (though it does pass validation). There is more work that can be done, for example deciding what indexes to create, deciding how to perform updates, creating views, etc. This model should serve as a starting point for later refinement.
+At this time, the model is untested (though it does pass validation). There is more work that can be done, for example deciding what indexes to create, deciding how to perform updates, creating views, etc. This model should serve as a starting point for later refinement. We will also create one administrative role with access to the whole schema.
 
 ```sql
 -- Database generated with pgModeler (PostgreSQL Database Modeler).

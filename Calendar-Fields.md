@@ -324,7 +324,7 @@ def get_custom_categories(event):
 #   and returns a list of the results.  See the help text for more details.
 # Basically equivalent to:
 #   def map(func, sequence):
-#       return (func(elem) for elem in sequence)
+#       return [func(elem) for elem in sequence]
 #
 # reduce(func, sequence) => applies func() to each element in the sequence and
 #   the result of the previous iteration.  For the first cycle, the first two
@@ -374,7 +374,7 @@ def reduce_events(events, selector):
 #   for event in events:
 #       result.append( set( selector(event) ) )
 # There are also dictionary comprehensions, generator comprehensions, which might
-# have made more sense here, and set comprehensions, which sound like the could
+# have made more sense here, and set comprehensions, which sound like they could
 # be used above given all the set operations we were doing, but probably wouldn't
 # actually be very useful for the specific task at hand.
 #

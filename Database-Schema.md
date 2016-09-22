@@ -12,7 +12,7 @@ Security is fairly straightforward in this application. Consider that the users 
 
 ## Diagram
 
-[![diagram of schema](https://lh4.googleusercontent.com/aOTk4sj2xOqJg1rQ_1kWhYdOl73YPMhQ08OZqYbQo1-th3LUPKz0XM_nIkw1vkewrfT-k00aSGVTGdo=w2558-h1384)](https://drive.google.com/file/d/0B278JiGOOVgiRi1kVG01cWZZRms/view)
+[![diagram of schema](https://whynot.click/images/SSUCalendar.png)](https://whynot.click/images/SSUCalendar.png)
 
 ## SQL
 

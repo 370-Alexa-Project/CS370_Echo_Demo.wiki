@@ -30,7 +30,7 @@ There is still work to be done (in random order):
 * "Speechifying" output (replacing problem words with SSML markup, removing HTML tags, etc.)
 * ... 
 
-_NOTE: You will need to change the line `	IN ROLE yourusername;` to use your actual username._
+_NOTE: You will need to change the line `	IN ROLE yourusername;` near the beginning of the file to use your actual username._
 
 ```sql
 -- Database generated with pgModeler (PostgreSQL Database Modeler).

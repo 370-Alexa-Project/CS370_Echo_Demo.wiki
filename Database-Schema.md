@@ -42,7 +42,8 @@ There is still work to be done (in random order):
 * "Speechifying" output (replacing problem words with SSML markup, removing HTML tags, etc.)
 * ... 
 
-_NOTE: You will need to change the line `CREATE ROLE ssuadmin WITH ROLE yournamehere;` near the beginning of the file to use your actual username for the database._
+_NOTE: You will need to change the line `CREATE ROLE ssuadmin WITH ROLE wolfpack;` near the beginning of the file to use your actual username for the database._
+_Also change the database name at the end of the file where indicated if your database is not named "SSUCalendar"._
 
 ```sql
 --
@@ -50,7 +51,7 @@ _NOTE: You will need to change the line `CREATE ROLE ssuadmin WITH ROLE yourname
 --
 
 CREATE ROLE scraper;
-CREATE ROLE ssuadmin WITH ROLE yournamehere; -- EDIT HERE --
+CREATE ROLE ssuadmin WITH ROLE wolfpack; -- EDIT HERE --
 CREATE ROLE alexaskill;
 
 
@@ -157,11 +158,11 @@ ALTER TABLE ssucalendar.events ADD CONSTRAINT contact_id FOREIGN KEY (contact_id
 --
 
 GRANT CONNECT
-  ON DATABASE "SSUCalendar"
+  ON DATABASE "SSUCalendar" -- put your database name here if different
   TO scraper,alexaskill;
 
 GRANT CREATE,CONNECT
-  ON DATABASE "SSUCalendar"
+  ON DATABASE "SSUCalendar" -- put your database name here if different
   TO ssuadmin;
 
 GRANT CREATE,USAGE
@@ -186,6 +187,7 @@ For testing purposes, the following SQL will clear out the database so you can s
 ```sql
 -- This file will wipe out SSUCalendar! BE CAREFUL! --
 
+-- Change the database names here if yours differ. --
 REVOKE ALL ON DATABASE "SSUCalendar" FROM alexaskill;
 REVOKE ALL ON DATABASE "SSUCalendar" FROM scraper;
 REVOKE ALL ON DATABASE "SSUCalendar" FROM ssuadmin;

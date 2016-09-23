@@ -43,9 +43,9 @@ VObject is a versatile iCalendar library that came out of the Chandler project.
 http://eventable.github.io/vobject/
 
 Using a virtualenv for this project is recommended.  If you aren't familiar
-with virtualenv, it is well worth a few moments to become acquainted with.
-Users of PyCharm will be glad to know that virtualenv is integrated into the
-IDE.
+with virtualenv, it is well worth taking a few moments to become acquainted
+with.  Users of PyCharm will be glad to know that virtualenv is integrated into
+the IDE.
 
 The descriptions of Python in the comments of this file are supposed to only
 reflect the behavior of Python 2.7. as that is what Amazon make available on

@@ -30,7 +30,7 @@ There is still work to be done (in random order):
 * "Speechifying" output (replacing problem words with SSML markup, removing HTML tags, etc.)
 * ... 
 
-_NOTE: You will need to change the line `GRANT ssuadmin TO yourusername;` to use your actual username._
+_NOTE: You will need to change the line `	IN ROLE yourusername;` to use your actual username._
 
 ```sql
 -- Database generated with pgModeler (PostgreSQL Database Modeler).
@@ -49,7 +49,8 @@ COMMENT ON ROLE scraper IS 'The scraper should be allowed to make any necessary 
 
 -- object: ssuadmin | type: ROLE --
 -- DROP ROLE IF EXISTS ssuadmin;
-CREATE ROLE ssuadmin WITH ;
+CREATE ROLE ssuadmin WITH
+	IN ROLE yourusername; -- EDIT HERE --
 -- ddl-end --
 COMMENT ON ROLE ssuadmin IS 'Owner of ssucalendar data.';
 -- ddl-end --
@@ -61,10 +62,6 @@ CREATE ROLE alexaskill WITH ;
 COMMENT ON ROLE alexaskill IS 'The Alexa skill only needs to be able to read data, never to make changes.';
 -- ddl-end --
 
--- We need to grant our user membership of the role we are using for the owner. --
--- YOU WILL NEED TO CHANGE THE ROLE TO MATCH YOUR USER HERE! --
-GRANT ssuadmin TO yourusername;
--- ddl-end --
 
 -- object: ssucalendar | type: SCHEMA --
 -- DROP SCHEMA IF EXISTS ssucalendar CASCADE;

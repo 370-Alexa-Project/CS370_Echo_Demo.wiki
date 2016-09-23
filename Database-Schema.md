@@ -28,7 +28,7 @@ Security is fairly straightforward in this application. Consider that the users 
 
 ## SQL
 
-The database was modeled in pgModeler, and the following SQL was exported.
+The database was modeled in pgModeler and exported as SQL, then modified to reach the code below.
 
 At this time, the model is untested (though it does pass validation). This model should serve as a starting point for later refinement.
 
@@ -42,265 +42,157 @@ There is still work to be done (in random order):
 * "Speechifying" output (replacing problem words with SSML markup, removing HTML tags, etc.)
 * ... 
 
-_NOTE: You will need to change the line `	ROLE yourusername;` near the beginning of the file to use your actual username._
+_NOTE: You will need to change the line `CREATE ROLE ssuadmin WITH ROLE yournamehere;` near the beginning of the file to use your actual username for the database._
 
 ```sql
--- Database generated with pgModeler (PostgreSQL Database Modeler).
--- pgModeler  version: 0.8.2
--- PostgreSQL version: 9.5
--- Project Site: pgmodeler.com.br
--- Model Author: Ryan Moeller
+--
+-- Roles
+--
+
+CREATE ROLE scraper;
+CREATE ROLE ssuadmin WITH ROLE yournamehere; -- EDIT HERE --
+CREATE ROLE alexaskill;
 
 
--- object: scraper | type: ROLE --
--- DROP ROLE IF EXISTS scraper;
-CREATE ROLE scraper WITH ;
--- ddl-end --
-COMMENT ON ROLE scraper IS 'The scraper should be allowed to make any necessary modifications to rows.';
--- ddl-end --
+--
+-- Schema
+--
 
--- object: ssuadmin | type: ROLE --
--- DROP ROLE IF EXISTS ssuadmin;
-CREATE ROLE ssuadmin WITH
-	ROLE yourusername; -- EDIT HERE --
--- ddl-end --
-COMMENT ON ROLE ssuadmin IS 'Owner of ssucalendar data.';
--- ddl-end --
-
--- object: alexaskill | type: ROLE --
--- DROP ROLE IF EXISTS alexaskill;
-CREATE ROLE alexaskill WITH ;
--- ddl-end --
-COMMENT ON ROLE alexaskill IS 'The Alexa skill only needs to be able to read data, never to make changes.';
--- ddl-end --
-
-
--- object: ssucalendar | type: SCHEMA --
--- DROP SCHEMA IF EXISTS ssucalendar CASCADE;
 CREATE SCHEMA ssucalendar;
--- ddl-end --
 ALTER SCHEMA ssucalendar OWNER TO ssuadmin;
--- ddl-end --
 
 SET search_path TO pg_catalog,public,ssucalendar;
--- ddl-end --
 
--- object: ssucalendar.event_categories | type: TABLE --
--- DROP TABLE IF EXISTS ssucalendar.event_categories CASCADE;
+
+--
+-- Tables
+--
+
 CREATE TABLE ssucalendar.event_categories(
-	event_id smallint NOT NULL,
-	category_id smallint NOT NULL,
-	CONSTRAINT event_categories_id PRIMARY KEY (event_id,category_id)
-
+  event_id smallint NOT NULL,
+  category_id smallint NOT NULL,
+  CONSTRAINT event_categories_id PRIMARY KEY (event_id,category_id)
 );
--- ddl-end --
 ALTER TABLE ssucalendar.event_categories OWNER TO ssuadmin;
--- ddl-end --
 
--- object: ssucalendar.events | type: TABLE --
--- DROP TABLE IF EXISTS ssucalendar.events CASCADE;
 CREATE TABLE ssucalendar.events(
-	event_id integer NOT NULL,
-	summary text NOT NULL,
-	description text NOT NULL,
-	location_id smallint NOT NULL,
-	all_day_event boolean NOT NULL DEFAULT FALSE,
-	start timestamp with time zone NOT NULL,
-	"end" timestamp with time zone NOT NULL,
-	event_type_id smallint NOT NULL,
-	general_admission_fee text,
-	student_admission_fee text,
-	open_to_public boolean,
-	website_url text,
-	ticket_sales_url text,
-	contact_id smallint,
-	CONSTRAINT event_id PRIMARY KEY (event_id)
-
+  event_id integer NOT NULL,
+  summary text NOT NULL,
+  description text NOT NULL,
+  location_id smallint NOT NULL,
+  all_day_event boolean NOT NULL DEFAULT FALSE,
+  start timestamp with time zone NOT NULL,
+  "end" timestamp with time zone NOT NULL,
+  event_type_id smallint NOT NULL,
+  general_admission_fee text,
+  student_admission_fee text,
+  open_to_public boolean,
+  website_url text,
+  ticket_sales_url text,
+  contact_id smallint,
+  CONSTRAINT event_id PRIMARY KEY (event_id)
 );
--- ddl-end --
-COMMENT ON COLUMN ssucalendar.events.event_id IS 'http://uid.trumba.com/event/{uid}';
--- ddl-end --
 ALTER TABLE ssucalendar.events OWNER TO ssuadmin;
--- ddl-end --
 
--- object: ssucalendar.locations | type: TABLE --
--- DROP TABLE IF EXISTS ssucalendar.locations CASCADE;
 CREATE TABLE ssucalendar.locations(
-	location_id smallserial NOT NULL,
-	name text NOT NULL,
-	CONSTRAINT location_id PRIMARY KEY (location_id)
-
+  location_id smallserial NOT NULL,
+  name text NOT NULL,
+  CONSTRAINT location_id PRIMARY KEY (location_id)
 );
--- ddl-end --
 ALTER TABLE ssucalendar.locations OWNER TO ssuadmin;
--- ddl-end --
 
--- object: ssucalendar.event_types | type: TABLE --
--- DROP TABLE IF EXISTS ssucalendar.event_types CASCADE;
 CREATE TABLE ssucalendar.event_types(
-	event_type_id smallserial NOT NULL,
-	name text NOT NULL,
-	CONSTRAINT event_type_id PRIMARY KEY (event_type_id)
-
+  event_type_id smallserial NOT NULL,
+  name text NOT NULL,
+  CONSTRAINT event_type_id PRIMARY KEY (event_type_id)
 );
--- ddl-end --
 ALTER TABLE ssucalendar.event_types OWNER TO ssuadmin;
--- ddl-end --
 
--- object: ssucalendar.contacts | type: TABLE --
--- DROP TABLE IF EXISTS ssucalendar.contacts CASCADE;
 CREATE TABLE ssucalendar.contacts(
-	contact_id smallserial NOT NULL,
-	name text,
-	phone text,
-	email text,
-	CONSTRAINT contact_id PRIMARY KEY (contact_id)
-
+  contact_id smallserial NOT NULL,
+  name text,
+  phone text,
+  email text,
+  CONSTRAINT contact_id PRIMARY KEY (contact_id)
 );
--- ddl-end --
 ALTER TABLE ssucalendar.contacts OWNER TO ssuadmin;
--- ddl-end --
 
--- object: ssucalendar.categories | type: TABLE --
--- DROP TABLE IF EXISTS ssucalendar.categories CASCADE;
 CREATE TABLE ssucalendar.categories(
-	category_id smallserial NOT NULL,
-	name text NOT NULL,
-	CONSTRAINT category_id PRIMARY KEY (category_id)
-
+  category_id smallserial NOT NULL,
+  name text NOT NULL,
+  CONSTRAINT category_id PRIMARY KEY (category_id)
 );
--- ddl-end --
 ALTER TABLE ssucalendar.categories OWNER TO ssuadmin;
--- ddl-end --
 
--- object: event_id | type: CONSTRAINT --
--- ALTER TABLE ssucalendar.event_categories DROP CONSTRAINT IF EXISTS event_id CASCADE;
+
+--
+-- Foreign key constraints
+--
+
+-- TODO: figure out correct ON DELETE behaviors
+
 ALTER TABLE ssucalendar.event_categories ADD CONSTRAINT event_id FOREIGN KEY (event_id)
-REFERENCES ssucalendar.events (event_id) MATCH FULL
-ON DELETE NO ACTION ON UPDATE NO ACTION;
--- ddl-end --
+  REFERENCES ssucalendar.events (event_id) MATCH FULL
+  ON DELETE NO ACTION ON UPDATE NO ACTION;
 
--- object: category_id | type: CONSTRAINT --
--- ALTER TABLE ssucalendar.event_categories DROP CONSTRAINT IF EXISTS category_id CASCADE;
 ALTER TABLE ssucalendar.event_categories ADD CONSTRAINT category_id FOREIGN KEY (category_id)
-REFERENCES ssucalendar.categories (category_id) MATCH FULL
-ON DELETE NO ACTION ON UPDATE NO ACTION;
--- ddl-end --
+  REFERENCES ssucalendar.categories (category_id) MATCH FULL
+  ON DELETE NO ACTION ON UPDATE NO ACTION;
 
--- object: location_id | type: CONSTRAINT --
--- ALTER TABLE ssucalendar.events DROP CONSTRAINT IF EXISTS location_id CASCADE;
 ALTER TABLE ssucalendar.events ADD CONSTRAINT location_id FOREIGN KEY (location_id)
-REFERENCES ssucalendar.locations (location_id) MATCH FULL
-ON DELETE NO ACTION ON UPDATE NO ACTION;
--- ddl-end --
+  REFERENCES ssucalendar.locations (location_id) MATCH FULL
+  ON DELETE NO ACTION ON UPDATE NO ACTION;
 
--- object: event_type_id | type: CONSTRAINT --
--- ALTER TABLE ssucalendar.events DROP CONSTRAINT IF EXISTS event_type_id CASCADE;
 ALTER TABLE ssucalendar.events ADD CONSTRAINT event_type_id FOREIGN KEY (event_type_id)
-REFERENCES ssucalendar.event_types (event_type_id) MATCH FULL
-ON DELETE NO ACTION ON UPDATE NO ACTION;
--- ddl-end --
+  REFERENCES ssucalendar.event_types (event_type_id) MATCH FULL
+  ON DELETE NO ACTION ON UPDATE NO ACTION;
 
--- object: contact_id | type: CONSTRAINT --
--- ALTER TABLE ssucalendar.events DROP CONSTRAINT IF EXISTS contact_id CASCADE;
 ALTER TABLE ssucalendar.events ADD CONSTRAINT contact_id FOREIGN KEY (contact_id)
-REFERENCES ssucalendar.contacts (contact_id) MATCH FULL
-ON DELETE NO ACTION ON UPDATE NO ACTION;
--- ddl-end --
+  REFERENCES ssucalendar.contacts (contact_id) MATCH FULL
+  ON DELETE NO ACTION ON UPDATE NO ACTION;
 
--- object: grant_12831d6797 | type: PERMISSION --
+
+--
+-- Permissions
+--
+
 GRANT CONNECT
-   ON DATABASE "SSUCalendar"
-   TO scraper,alexaskill;
--- ddl-end --
+  ON DATABASE "SSUCalendar"
+  TO scraper,alexaskill;
 
--- object: grant_72f0eeca73 | type: PERMISSION --
 GRANT CREATE,CONNECT
-   ON DATABASE "SSUCalendar"
-   TO ssuadmin;
--- ddl-end --
+  ON DATABASE "SSUCalendar"
+  TO ssuadmin;
 
--- object: grant_4a2ad2ffc9 | type: PERMISSION --
 GRANT CREATE,USAGE
-   ON SCHEMA ssucalendar
-   TO ssuadmin;
--- ddl-end --
+  ON SCHEMA ssucalendar
+  TO ssuadmin;
 
--- object: grant_38ffa274e7 | type: PERMISSION --
 GRANT USAGE
-   ON SCHEMA ssucalendar
-   TO alexaskill,scraper;
--- ddl-end --
+  ON SCHEMA ssucalendar
+  TO alexaskill,scraper;
 
--- object: grant_b3589d28bc | type: PERMISSION --
 GRANT SELECT
-   ON TABLE ssucalendar.events
-   TO alexaskill;
--- ddl-end --
+  ON TABLE ssucalendar.events
+  TO alexaskill;
 
--- object: grant_da13024d59 | type: PERMISSION --
 GRANT SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER
-   ON TABLE ssucalendar.events
-   TO scraper;
--- ddl-end --
+  ON TABLE ssucalendar.events
+  TO scraper;
+```
 
--- object: grant_3fcda2d5d7 | type: PERMISSION --
-GRANT SELECT
-   ON TABLE ssucalendar.event_categories
-   TO alexaskill;
--- ddl-end --
+For testing purposes, the following SQL will clear out the database so you can start over from scratch:
 
--- object: grant_f52a0221b4 | type: PERMISSION --
-GRANT SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER
-   ON TABLE ssucalendar.event_categories
-   TO scraper;
--- ddl-end --
+```sql
+-- This file will wipe out SSUCalendar! BE CAREFUL! --
 
--- object: grant_ee188014c3 | type: PERMISSION --
-GRANT SELECT
-   ON TABLE ssucalendar.locations
-   TO alexaskill;
--- ddl-end --
+REVOKE ALL ON DATABASE "SSUCalendar" FROM alexaskill;
+REVOKE ALL ON DATABASE "SSUCalendar" FROM scraper;
+REVOKE ALL ON DATABASE "SSUCalendar" FROM ssuadmin;
 
--- object: grant_b42ea4fc6f | type: PERMISSION --
-GRANT SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER
-   ON TABLE ssucalendar.locations
-   TO scraper;
--- ddl-end --
+DROP SCHEMA ssucalendar CASCADE;
 
--- object: grant_c930cee991 | type: PERMISSION --
-GRANT SELECT
-   ON TABLE ssucalendar.event_types
-   TO alexaskill;
--- ddl-end --
-
--- object: grant_d854f04aad | type: PERMISSION --
-GRANT SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER
-   ON TABLE ssucalendar.event_types
-   TO scraper;
--- ddl-end --
-
--- object: grant_e13bd6ba74 | type: PERMISSION --
-GRANT SELECT
-   ON TABLE ssucalendar.contacts
-   TO alexaskill;
--- ddl-end --
-
--- object: grant_94d700f137 | type: PERMISSION --
-GRANT SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER
-   ON TABLE ssucalendar.contacts
-   TO scraper;
--- ddl-end --
-
--- object: grant_6e967c1a64 | type: PERMISSION --
-GRANT SELECT
-   ON TABLE ssucalendar.categories
-   TO alexaskill;
--- ddl-end --
-
--- object: grant_6ebf452e06 | type: PERMISSION --
-GRANT SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER
-   ON TABLE ssucalendar.categories
-   TO scraper;
--- ddl-end --
+DROP ROLE alexaskill;
+DROP ROLE scraper;
+DROP ROLE ssuadmin;
 ```

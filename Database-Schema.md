@@ -30,7 +30,7 @@ There is still work to be done (in random order):
 * "Speechifying" output (replacing problem words with SSML markup, removing HTML tags, etc.)
 * ... 
 
-_NOTE: You will need to change the line `GRANT ssucalendar TO yourusername;` to use your actual username._
+_NOTE: You will need to change the line `GRANT ssuadmin TO yourusername;` to use your actual username._
 
 ```sql
 -- Database generated with pgModeler (PostgreSQL Database Modeler).
@@ -47,11 +47,11 @@ CREATE ROLE scraper WITH ;
 COMMENT ON ROLE scraper IS 'The scraper should be allowed to make any necessary modifications to rows.';
 -- ddl-end --
 
--- object: ssucalendar | type: ROLE --
--- DROP ROLE IF EXISTS ssucalendar;
-CREATE ROLE ssucalendar WITH ;
+-- object: ssuadmin | type: ROLE --
+-- DROP ROLE IF EXISTS ssuadmin;
+CREATE ROLE ssuadmin WITH ;
 -- ddl-end --
-COMMENT ON ROLE ssucalendar IS 'Owner of ssucalendar data.';
+COMMENT ON ROLE ssuadmin IS 'Owner of ssucalendar data.';
 -- ddl-end --
 
 -- object: alexaskill | type: ROLE --
@@ -63,14 +63,14 @@ COMMENT ON ROLE alexaskill IS 'The Alexa skill only needs to be able to read dat
 
 -- We need to grant our user membership of the role we are using for the owner. --
 -- YOU WILL NEED TO CHANGE THE ROLE TO MATCH YOUR USER HERE! --
-GRANT ssucalendar TO yourusername;
+GRANT ssuadmin TO yourusername;
 -- ddl-end --
 
 -- object: ssucalendar | type: SCHEMA --
 -- DROP SCHEMA IF EXISTS ssucalendar CASCADE;
 CREATE SCHEMA ssucalendar;
 -- ddl-end --
-ALTER SCHEMA ssucalendar OWNER TO ssucalendar;
+ALTER SCHEMA ssucalendar OWNER TO ssuadmin;
 -- ddl-end --
 
 SET search_path TO pg_catalog,public,ssucalendar;
@@ -85,7 +85,7 @@ CREATE TABLE ssucalendar.event_categories(
 
 );
 -- ddl-end --
-ALTER TABLE ssucalendar.event_categories OWNER TO ssucalendar;
+ALTER TABLE ssucalendar.event_categories OWNER TO ssuadmin;
 -- ddl-end --
 
 -- object: ssucalendar.events | type: TABLE --
@@ -111,7 +111,7 @@ CREATE TABLE ssucalendar.events(
 -- ddl-end --
 COMMENT ON COLUMN ssucalendar.events.event_id IS 'http://uid.trumba.com/event/{uid}';
 -- ddl-end --
-ALTER TABLE ssucalendar.events OWNER TO ssucalendar;
+ALTER TABLE ssucalendar.events OWNER TO ssuadmin;
 -- ddl-end --
 
 -- object: ssucalendar.locations | type: TABLE --
@@ -123,7 +123,7 @@ CREATE TABLE ssucalendar.locations(
 
 );
 -- ddl-end --
-ALTER TABLE ssucalendar.locations OWNER TO ssucalendar;
+ALTER TABLE ssucalendar.locations OWNER TO ssuadmin;
 -- ddl-end --
 
 -- object: ssucalendar.event_types | type: TABLE --
@@ -135,7 +135,7 @@ CREATE TABLE ssucalendar.event_types(
 
 );
 -- ddl-end --
-ALTER TABLE ssucalendar.event_types OWNER TO ssucalendar;
+ALTER TABLE ssucalendar.event_types OWNER TO ssuadmin;
 -- ddl-end --
 
 -- object: ssucalendar.contacts | type: TABLE --
@@ -149,7 +149,7 @@ CREATE TABLE ssucalendar.contacts(
 
 );
 -- ddl-end --
-ALTER TABLE ssucalendar.contacts OWNER TO ssucalendar;
+ALTER TABLE ssucalendar.contacts OWNER TO ssuadmin;
 -- ddl-end --
 
 -- object: ssucalendar.categories | type: TABLE --
@@ -161,7 +161,7 @@ CREATE TABLE ssucalendar.categories(
 
 );
 -- ddl-end --
-ALTER TABLE ssucalendar.categories OWNER TO ssucalendar;
+ALTER TABLE ssucalendar.categories OWNER TO ssuadmin;
 -- ddl-end --
 
 -- object: event_id | type: CONSTRAINT --
@@ -208,13 +208,13 @@ GRANT CONNECT
 -- object: grant_72f0eeca73 | type: PERMISSION --
 GRANT CREATE,CONNECT
    ON DATABASE "SSUCalendar"
-   TO ssucalendar;
+   TO ssuadmin;
 -- ddl-end --
 
 -- object: grant_4a2ad2ffc9 | type: PERMISSION --
 GRANT CREATE,USAGE
    ON SCHEMA ssucalendar
-   TO ssucalendar;
+   TO ssuadmin;
 -- ddl-end --
 
 -- object: grant_38ffa274e7 | type: PERMISSION --

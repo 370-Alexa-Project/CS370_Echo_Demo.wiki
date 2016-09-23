@@ -1,12 +1,24 @@
 ## Design
 
+### Motivation
+
 A database schema must find the intersection between the information needed by the application, the performance requirements of the application, the desire to minimize the use of resources (memory, bandwidth, storage, power, ...), and security considerations (principle of least privilege).
+
+### Process
 
 The process for reaching this intersection starts with gathering the data requirements of the application (what information is needed?) and transforming that group of fields into a database schema that minimizes the use of resource, through the process of database normalization.
 
-A spreadsheet with some dummy data was used to help with this process, [and can be found here](https://docs.google.com/spreadsheets/d/1vtQ4-_PDPbjfDUF8oAocxdEU1J9fbBrSxp68MA6Phcc). Normalization is an iterative process. The multiple sheets in the spreadsheet correspond to the successive stages of normalization. Starting with the set of desired fields deemed relevant to the application (how that was determined is described in [Calendar Fields](https://github.com/370-Alexa-Project/CS370_Echo_Demo/wiki/Calendar-Fields)), an unnormalized, flat table schema is produced (and filled with some sample data). Then the schema is tweaked to satisfy first normal form, second normal form, and finally third normal form. The result is a database schema optimized (roughly) for space.
+A spreadsheet with some dummy data was used to help with this process, [and can be found here](https://docs.google.com/spreadsheets/d/1vtQ4-_PDPbjfDUF8oAocxdEU1J9fbBrSxp68MA6Phcc). Normalization is an iterative process. The multiple sheets in the spreadsheet correspond to the successive stages of normalization. 
+
+#### Data and Storage (Normalization)
+
+Starting with the set of desired fields deemed relevant to the application (how that was determined is described in [Calendar Fields](https://github.com/370-Alexa-Project/CS370_Echo_Demo/wiki/Calendar-Fields)), an unnormalized, flat table schema is produced (and filled with some sample data). Then the schema is tweaked to satisfy first normal form, second normal form, and finally third normal form. The result is a database schema optimized (roughly) for space.
+
+#### Performance
 
 Performance optimizations are kept in mind to an extent, by not normalizing certain fields (thus reducing the number of joins) where it does not pose a significant space problem. This is really just an excuse to be lazy, at this point. Further performance optimizations will come with performance testing, at a later time. Don't worry too much about performance until you know it is a problem. Then you will be able to identify the bottlenecks and focus effort where it matters.
+
+#### Security
 
 Security is fairly straightforward in this application. Consider that the users of our skill will never need to modify the calendar. Therefore, our schema should include a role with read-only access, to be used by the skill application. The scraper will never need to create a table or alter roles, but it will need to modify rows of tables. So we will create a role for the scraper with only those permissions it requires. We will also create one administrative role with access to the whole schema.
 

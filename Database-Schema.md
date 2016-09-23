@@ -30,6 +30,8 @@ There is still work to be done (in random order):
 * "Speechifying" output (replacing problem words with SSML markup, removing HTML tags, etc.)
 * ... 
 
+_NOTE: You will need to change the line `GRANT ssucalendar TO yourusername;` to use your actual username._
+
 ```sql
 -- Database generated with pgModeler (PostgreSQL Database Modeler).
 -- pgModeler  version: 0.8.2
@@ -59,21 +61,10 @@ CREATE ROLE alexaskill WITH ;
 COMMENT ON ROLE alexaskill IS 'The Alexa skill only needs to be able to read data, never to make changes.';
 -- ddl-end --
 
-
--- Database creation must be done outside an multicommand file.
--- These commands were put in this file only for convenience.
--- NOTE: The owner will be different on Amazon RDS.
--- -- object: "SSUCalendar" | type: DATABASE --
--- -- DROP DATABASE IF EXISTS "SSUCalendar";
--- CREATE DATABASE "SSUCalendar"
--- 	ENCODING = 'UTF8'
--- 	LC_COLLATE = 'en_US.UTF8'
--- 	LC_CTYPE = 'en_US.UTF8'
--- 	TABLESPACE = pg_default
--- 	OWNER = postgres
--- ;
--- -- ddl-end --
--- 
+-- We need to grant our user membership of the role we are using for the owner. --
+-- YOU WILL NEED TO CHANGE THE ROLE TO MATCH YOUR USER HERE! --
+GRANT ssucalendar TO yourusername;
+-- ddl-end --
 
 -- object: ssucalendar | type: SCHEMA --
 -- DROP SCHEMA IF EXISTS ssucalendar CASCADE;

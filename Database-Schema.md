@@ -30,7 +30,7 @@ There is still work to be done (in random order):
 * "Speechifying" output (replacing problem words with SSML markup, removing HTML tags, etc.)
 * ... 
 
-_NOTE: You will need to change the line `	IN ROLE yourusername;` near the beginning of the file to use your actual username._
+_NOTE: You will need to change the line `	ROLE yourusername;` near the beginning of the file to use your actual username._
 
 ```sql
 -- Database generated with pgModeler (PostgreSQL Database Modeler).
@@ -50,7 +50,7 @@ COMMENT ON ROLE scraper IS 'The scraper should be allowed to make any necessary 
 -- object: ssuadmin | type: ROLE --
 -- DROP ROLE IF EXISTS ssuadmin;
 CREATE ROLE ssuadmin WITH
-	IN ROLE yourusername; -- EDIT HERE --
+	ROLE yourusername; -- EDIT HERE --
 -- ddl-end --
 COMMENT ON ROLE ssuadmin IS 'Owner of ssucalendar data.';
 -- ddl-end --

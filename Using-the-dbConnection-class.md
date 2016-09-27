@@ -3,7 +3,7 @@ In order to use the dbConnection class, there are two important steps that must 
 # 1. Set up the JDBC
 To make a connection to any database, you must have a JDBC driver. For postgresql (the database that our project is built off of), you can download the driver at https://jdbc.postgresql.org/download.html . As of 9/27/16, the pom.xml file for using Maven is set up to use JDBC42 Postgresql Driver, Version 9.4.1211. If you use any other versions, you will need to change the pom.xml file.
 
-Once you have the .jar file downloaded, create a new folder in the project called "resources" and add it to this folder. Inside the pom.xml file, there should be a section under "dependencies" that says:
+Once you have the .jar file downloaded, create a new folder in the project called "resources" and add it to this folder. Back inside the pom.xml file, there should be a section under "dependencies" that says:
 <pre>
     &lt;!-- ORACLE database driver --&gt;
     &lt;dependency&gt;

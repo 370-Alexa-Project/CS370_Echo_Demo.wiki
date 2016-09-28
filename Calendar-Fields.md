@@ -475,8 +475,12 @@ if __name__ == "__main__":
         italic("there are some events with recurrence rules")
 
     # We won't waste space printing out all the locations.  Just a count is fine.
-    heading("Locations (count)")
-    print count_iter(reducer(get_location))
+    heading("Locations")
+    print "count = %d" % count_iter(reducer(get_location))
+    if all(e.contents.get('location', None) != None for e in events):
+        italic("all events have a location")
+    else:
+        italic("there are some events without a location")
 
     # We do some special text formatting here with the tuples.
     heading("Custom Fields (id, name, type)")

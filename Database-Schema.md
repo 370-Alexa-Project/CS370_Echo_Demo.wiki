@@ -1,3 +1,6 @@
+# THE SCHEMA ON THIS PAGE IS NOT UPDATED WITH THE PRODUCTION SCHEMA OR THE SCHEMA IN THE CODE REPO
+# [THE LATEST PRODUCTION SCHEMA CAN BE FOUND HERE](https://github.com/370-Alexa-Project/CS370_Echo_Demo/blob/ssu-calendar/Database/obliterate.sql)
+
 ## Design
 
 ### Motivation

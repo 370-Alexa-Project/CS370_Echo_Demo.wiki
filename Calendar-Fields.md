@@ -530,8 +530,9 @@ if __name__ == "__main__":
 ### Recurrence
 *there are no events with recurrence rules*
 
-### Locations (count)
-68
+### Locations
+count = 68
+*there are some events without a location*
 
 ### Custom Fields (id, name, type)
 * (12, Event Type, number)

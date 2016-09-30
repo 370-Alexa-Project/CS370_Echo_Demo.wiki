@@ -27,6 +27,7 @@ Once you have this file saved, you will have to provide the path to the XML file
 
 # Example Code
 ```java
+package com.wolfpack.voice;
 
 import com.wolfpack.database.DbConnection;
 import java.util.*;

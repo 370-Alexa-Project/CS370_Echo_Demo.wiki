@@ -490,6 +490,13 @@ if __name__ == "__main__":
     )
 
     section("Custom Event Types", get_custom_event_types)
+    print
+    if all(True for e in events
+           if any(True for f in get_custom_fields(e)
+                  if f[1] == 'Event Type')):
+        italic("all events have an Event Type")
+    else:
+        italic("there are some events without an Event Type")
 
     section("Custom Categories", get_custom_categories)
     note_multiple_values(
@@ -563,6 +570,8 @@ count = 68
 * Rehearsal/Audition
 * Tournament
 * Workshop/Seminar/Training
+
+*all events have an Event Type*
 
 ### Custom Categories
 * Arts and Entertainment

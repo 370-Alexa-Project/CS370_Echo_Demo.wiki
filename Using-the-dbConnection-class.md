@@ -19,7 +19,7 @@ Somewhere in your project, you should also have an xml file that has your creden
     &lt;/credentials&gt;
 </pre>
 
-Inside each of the tags, you should provide your login information to access the database. Most are straightforward except for maybe the hostName, which should be the url to access the database. The localPathToSSL tag should have the path to the .pem file that contains the SSL. In our Alexa Skill, this should be **resources/rds-ca-2015-root.pem** .
+Inside each of the tags, you should provide your login information to access the database. Most are straightforward except for maybe the hostName, which should be the url to access the database. The localPathToSSL tag should have the path to the .pem file that contains the SSL. In our Alexa Skill, this should be **rds-ca-2015-root.pem** . If you were to run this class locally on your own computer, you would likely need to say **resources/rds-ca-2015-root.pem** .
 
 ### Note - You do NOT want to put this on github. Otherwise, anyone will be able to see the login information for the database. 
 

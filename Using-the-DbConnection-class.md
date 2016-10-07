@@ -1,4 +1,4 @@
-In order to use the dbConnection class, there are two important steps that must be done.
+In order to use the DbConnection class, there are two important steps that must be done.
 
 # 1. Set up the JDBC
 

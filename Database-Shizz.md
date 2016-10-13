@@ -13,4 +13,4 @@ Name: ssunews
 
 Username : wolfpack
 
-Writer Endpoint : testdb.cwdb0ewraygs.us-east-1.rds.amazonaws.com
+Host Name: testdb.cwdb0ewraygs.us-east-1.rds.amazonaws.com

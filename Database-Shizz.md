@@ -1,16 +1,19 @@
-## Info for the ssunews database
+## Production
 
-Name: ssunews
+Host: ssunews.cflq19wz51hx.us-east-1.rds.amazonaws.com
 
-Username: wolfpack
+Database: ssunews
 
-Host Name: ssunews.cflq19wz51hx.us-east-1.rds.amazonaws.com
+User: wolfpack
 
+Schema: ssucalendar
 
-## The below information is for the Test Database 
+## Testing
 
-Name: ssunews
+Host: testdb.cwdb0ewraygs.us-east-1.rds.amazonaws.com
 
-Username : wolfpack
+Database: ssunews
 
-Host Name: testdb.cwdb0ewraygs.us-east-1.rds.amazonaws.com
+User: wolfpack
+
+Schema: create your own

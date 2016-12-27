@@ -9,7 +9,7 @@ A database schema must find the intersection between the information needed by t
 
 ### Process
 
-The process for reaching this intersection starts with gathering the data requirements of the application (what information is needed?) and transforming that group of fields into a database schema that minimizes the use of resource, through the process of database normalization.
+The process for reaching this intersection starts with gathering the data requirements of the application (what information is needed?) and transforming that group of fields into a database schema that minimizes the use of resources, through the process of database normalization.
 
 A spreadsheet with some dummy data was used to help with this process, [and can be found here](https://docs.google.com/spreadsheets/d/1vtQ4-_PDPbjfDUF8oAocxdEU1J9fbBrSxp68MA6Phcc). Normalization is an iterative process. The multiple sheets in the spreadsheet correspond to the successive stages of normalization. 
 

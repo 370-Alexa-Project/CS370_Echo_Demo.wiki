@@ -27,7 +27,7 @@ Security is fairly straightforward in this application. Consider that the users 
 
 ## Diagram
 
-[![diagram of schema](https://i.imgur.com/QZuJ8Rz.png)
+![diagram of schema](https://i.imgur.com/QZuJ8Rz.png)
 
 ## SQL
 
